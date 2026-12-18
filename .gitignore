@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.work-tmp/
+.env*
+evidence/
+*.pem
+*.key
+*.sqlite*
+*.pglite

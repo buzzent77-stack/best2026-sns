@@ -1,0 +1,20 @@
+{
+  "name": "best2026-sns-local",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node app/api/local.mjs",
+    "verify": "node lib/server/verify.mjs",
+    "dev:next": "node app/api/next-local.mjs",
+    "verify:persistent": "node lib/server/verify-persistent.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

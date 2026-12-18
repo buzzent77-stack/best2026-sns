@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "topic": "欲しい超能力",
+    "parent": null,
+    "leftDraft": "レジの列を替えなかった世界の自分が、今どの辺か見える。",
+    "rightDraft": "ラップの切れ目だけ、指を近づけるとうっすら光る。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 3,
+    "topic": "100万円当たったら最初にすること",
+    "parent": null,
+    "leftDraft": "スーパーでいつもの詰め替え用を棚に戻して、本体ごと買う。",
+    "rightDraft": "残高の画面を閉じて、もう一回同じ額が出るか見る。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 4,
+    "topic": "校長先生に言ってほしい一言",
+    "parent": null,
+    "leftDraft": "「校歌の二番、私も最初の一音は皆さんを待ちます」",
+    "rightDraft": "今日はマイクの調子が悪いので、以上です。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 13,
+    "topic": "冷蔵庫に貼っておきたい一言",
+    "parent": null,
+    "leftDraft": "プリンを一個残した人は、優しいのか名前を書き忘れたのか。",
+    "rightDraft": "さっき開けたときと同じです。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 6,
+    "topic": "世界大会があったら出たい競技",
+    "parent": null,
+    "leftDraft": "店員さんが来る前に、試着した服を元の畳み方に戻す個人戦。",
+    "rightDraft": "寝たふりのまま、背中のリモコンを抜くタイムトライアル。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 18,
+    "topic": "欲しい超能力",
+    "parent": 1,
+    "leftDraft": "レジの列を替えなかった世界の自分が、今どの辺か見える。",
+    "rightDraft": "「今出た」と送ってきた人が、もう靴を履いているか分かる。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 7,
+    "topic": "地味にうれしい瞬間",
+    "parent": null,
+    "leftDraft": "傘を開いたら、昨日なくしたと思ってた傘の袋が落ちてきた。",
+    "rightDraft": "袋を一枚引いたら、次の一枚の先だけひょこっと出た瞬間。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 9,
+    "topic": "ホテルにあったらうれしいサービス",
+    "parent": null,
+    "leftDraft": "部屋から出た瞬間、エレベーターと逆に歩き出したら一回だけ咳払い。",
+    "rightDraft": "帰ってから、あの枕が何センチだったか教えてくれる。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 14,
+    "topic": "未来に残したい音",
+    "parent": null,
+    "leftDraft": "体育館で、全員が一斉に座ったあと最後に一人だけ鳴るキュッ。",
+    "rightDraft": "缶のコーンスープを最後に振ったとき、粒が一つだけ鳴る音。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 20,
+    "topic": "冷蔵庫に貼っておきたい一言",
+    "parent": 13,
+    "leftDraft": "プリンを一個残した人は、優しいのか名前を書き忘れたのか。",
+    "rightDraft": "開ける前に何を取りに来たか言ってください。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 2,
+    "topic": "無人島に持っていきたいもの",
+    "parent": null,
+    "leftDraft": "砂浜に書いたＳＯＳの、下書き用の方眼紙。",
+    "rightDraft": "砂を出すたびに靴を履き直すので、玄関の小さい靴べら。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 10,
+    "topic": "宇宙人に紹介したい地球の習慣",
+    "parent": null,
+    "leftDraft": "写真を頼まれた人が、自分の膝をちょっと曲げる。",
+    "rightDraft": "「じゃあまた」と言った二人が、そのまま同じ方向に歩き出す。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 12,
+    "topic": "名刺に書いてみたい肩書き",
+    "parent": null,
+    "leftDraft": "乾杯までグラスを持ったまま待つ会　常任理事",
+    "rightDraft": "大皿に一個残った唐揚げを半分に切る係。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 5,
+    "topic": "正月に食べたいもの",
+    "parent": null,
+    "leftDraft": "伊達巻を切った人が、皿に載せずに台所で食べた一枚。",
+    "rightDraft": "焼き餅の、網目に沿ってぷくっと膨れたところ。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 19,
+    "topic": "校長先生に言ってほしい一言",
+    "parent": 4,
+    "leftDraft": "「校歌の二番、私も最初の一音は皆さんを待ちます」",
+    "rightDraft": "前の方から日陰に入ってください。私も行きます。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 11,
+    "topic": "もらっても困らないもの",
+    "parent": null,
+    "leftDraft": "予備のボタンをしまう、あの小さいチャック付きの袋。",
+    "rightDraft": "引き出しの奥の電池がまだ使えるか試すための、確実に使える電池一本。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 15,
+    "topic": "一日だけ代わってほしい家事",
+    "parent": null,
+    "leftDraft": "風呂掃除の最後に、スリッパの中だけ拭く。",
+    "rightDraft": "裏返った洗濯ネットを全部表に戻す。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 8,
+    "topic": "タイムマシンで戻りたい瞬間",
+    "parent": null,
+    "leftDraft": "美容師さんに「もう少しだけ短く」と言う一秒前。",
+    "rightDraft": "「それでは失礼します」のあと、自分だけ通話に残る直前。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 17,
+    "topic": "会社に導入したい制度",
+    "parent": null,
+    "leftDraft": "「聞こえますか」に最初に答えた人は、次の会議で一回パスできる。",
+    "rightDraft": "「返信不要」にどうしても返信したい人だけの一分休憩。",
+    "origin": "editorial_preview",
+    "published": false
+  },
+  {
+    "id": 16,
+    "topic": "旅先から持ち帰りたいもの",
+    "parent": null,
+    "leftDraft": "帰りの車で一人ずつ寝落ちした時刻の一覧表。",
+    "rightDraft": "旅館の名前が達筆すぎて読めない、箸袋。",
+    "origin": "editorial_preview",
+    "published": false
+  }
+]

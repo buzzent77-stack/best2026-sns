@@ -1,0 +1,9 @@
+.account-access{max-width:31rem;margin:14px 0;padding:14px;background:var(--surface,#fff);border:1px solid var(--line,#e6dccf);border-radius:14px}
+.account-access h2{margin:0 0 6px}
+.account-note,.account-status{font-size:.88rem;color:var(--muted,#655760);overflow-wrap:anywhere}
+.account-status:empty{display:none}
+.account-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.account-tabs [aria-pressed=true]{background:var(--plum,#38283f);border-color:var(--plum,#38283f);color:#fff}
+.account-access label{display:block;margin:9px 0}
+.account-access input{margin-top:4px}
+.account-access button{min-height:44px}

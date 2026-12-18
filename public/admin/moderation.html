@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投稿管理 | ベスト2026位</title>
+<style>
+  body {font:1rem/1.55 system-ui,sans-serif;max-width:42rem;margin:auto;padding:1rem;color:#212121;background:#fffdf5}
+  button,input {font:inherit;min-height:44px;margin:4px}
+  input {width:min(24rem,95%);display:block}
+  input[type=checkbox] {width:auto;display:inline-block;vertical-align:middle}
+  article {padding:1rem 0;border-bottom:1px solid #b9b4aa;overflow-wrap:anywhere}
+</style>
+<main>
+  <h1>投稿管理</h1>
+  <label>投稿ID<input id="post-id" required></label>
+  <button data-action="hide">非表示</button>
+  <button data-action="restore">復元</button>
+  <button data-action="dismiss">通報を却下</button>
+  <p id="status" role="status"></p>
+  <h2>未処理の通報</h2>
+  <section id="reports"></section>
+  <button id="more" hidden>次の通報を表示</button>
+  <section id="knowledge" hidden>
+    <h2>生成見本の候補</h2>
+    <button id="queue-example">指定した投稿を候補に登録</button>
+    <p id="knowledge-status" role="status"></p>
+    <div id="knowledge-list"></div>
+  </section>
+</main>
+<script type="module">
+const post=document.querySelector("#post-id");
+const reports=document.querySelector("#reports");
+const info=document.querySelector("#status");
+const more=document.querySelector("#more");
+const reasons={privacy:"個人情報",abuse:"嫌がらせ",spam:"スパム",other:"その他"};
+let cursor=null;
+async function request(url,options) {
+  const response=await fetch(url,options);
+  if (!response.ok) throw new Error((await response.json()).message);
+  return response.status===204?undefined:response.json();
+}
+async function load(append=false) {
+  const query=append&&cursor?"?cursor="+encodeURIComponent(cursor):"";
+  const result=await request("/api/admin/reports"+query);
+  if (!append) reports.replaceChildren();
+  for (const row of result.items) {
+    const card=document.createElement("article");
+    card.textContent=`${reasons[row.reason]} ${row.count}件・${row.status==="hidden"?"非表示":"公開中"} ${row.postId} `;
+    const select=document.createElement("button");
+    select.textContent="この投稿を選ぶ";
+    select.onclick=()=>{post.value=row.postId;post.focus();};
+    card.append(select);
+    reports.append(card);
+  }
+  if (!reports.children.length) reports.textContent="未処理の通報はありません。";
+  cursor=result.nextCursor;
+  more.hidden=!cursor;
+}
+const buttons=[...document.querySelectorAll("[data-action]")];
+for (const button of buttons) {
+  button.onclick=async()=>{
+    if (!post.value.trim()) {post.reportValidity();return;}
+    if (!confirm(button.textContent+"を実行しますか？")) return;
+    buttons.forEach(item=>{item.disabled=true;});
+    try {
+      await request("/api/admin/posts/"+encodeURIComponent(post.value.trim()),{
+        method:"PATCH",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({action:button.dataset.action}),
+      });
+      info.textContent=button.textContent+"の処理を受け付けました。";
+      await load();
+    } catch(error) {info.textContent=error.message;}
+    finally {buttons.forEach(item=>{item.disabled=false;});}
+  };
+}
+more.onclick=()=>load(true).catch(error=>{info.textContent=error.message;});
+load().catch(error=>{info.textContent=error.message;});
+
+const knowledgeRoute="/api/admin/knowledge";
+const knowledge=document.querySelector("#knowledge");
+const knowledgeList=document.querySelector("#knowledge-list");
+const knowledgeInfo=document.querySelector("#knowledge-status");
+const states={pending:"承認待ち",adopted:"採用",rejected:"不採用",revoked:"取消"};
+const node=(tag,text)=>{
+  const element=document.createElement(tag);
+  if(text) element.textContent=text;
+  return element;
+};
+const fields=(form,name,label,limit,type="text")=>{
+  const input=node("input");
+  input.name=name;input.type=type;
+  if(limit) input.maxLength=limit;
+  const field=node("label",label);
+  field.append(input);form.append(field);
+  return input;
+};
+function showKnowledge({items}){
+  knowledge.hidden=false;
+  knowledgeList.replaceChildren();
+  for(const row of items){
+    const card=node("article");
+    card.dataset.state=row.state;
+    card.append(node("h3",row.title),node("p",states[row.state]+"・右欄のいいね "+row.votes+"件"));
+    const original=node("a","元投稿を見る");
+    original.href="/p/"+encodeURIComponent(row.post_id);
+    card.append(original);
+    if(row.mechanism) card.append(node("p","発想 "+row.mechanism));
+    if(row.answer) card.append(node("p","編集作例 "+row.answer));
+    if(row.reason) card.append(node("p","理由 "+row.reason));
+    if(row.revocation_reason) card.append(node("p","取消理由 "+row.revocation_reason));
+    if(row.state==="pending"||row.state==="adopted"){
+      const form=node("form");
+      const pending=row.state==="pending";
+      const reason=fields(form,"reason",pending?"採否理由":"取消理由",120);
+      reason.required=true;
+      if(pending){
+        fields(form,"mechanism","発想",100).required=true;
+        fields(form,"answer","公開用に編集した作例",80);
+        fields(form,"publicExample","公開可能な編集作例であることを確認","", "checkbox");
+      }
+      for(const state of pending?["adopted","rejected"]:["revoked"]){
+        const button=node("button",state==="revoked"?"取り消す":state==="adopted"?"採用する":"不採用にする");
+        button.value=state;form.append(button);
+      }
+      form.onsubmit=async event=>{
+        event.preventDefault();
+        const state=event.submitter.value;
+        const values=new FormData(form);
+        const body={state,reason:values.get("reason")};
+        if(pending)body.mechanism=values.get("mechanism");
+        if(state==="adopted"){
+          body.answer=values.get("answer");
+          body.publicExample=values.has("publicExample");
+        }
+        await changeKnowledge(form,knowledgeRoute+"/"+row.post_id,"PATCH",body);
+      };
+      card.append(form);
+    }
+    knowledgeList.append(card);
+  }
+  if(!items.length) knowledgeList.textContent="候補はありません。";
+}
+async function changeKnowledge(container,url,method,body){
+  const controls=[...container.querySelectorAll("button")];
+  controls.forEach(button=>{button.disabled=true;});
+  try {
+    await request(url,{method,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    showKnowledge(await request(knowledgeRoute));
+    knowledgeInfo.textContent="候補を更新しました。";
+  } catch(error){knowledgeInfo.textContent=error.message;}
+  finally{controls.forEach(button=>{button.disabled=false;});}
+}
+document.querySelector("#queue-example").onclick=()=>{
+  if(!post.value.trim()){post.reportValidity();return;}
+  return changeKnowledge(knowledge,knowledgeRoute,"POST",{postId:post.value.trim()});
+};
+fetch(knowledgeRoute).then(response=>response.ok?response.json().then(showKnowledge):undefined)
+ .catch(error=>{knowledge.hidden=false;knowledgeInfo.textContent=error.message;});
+</script>
+</html>

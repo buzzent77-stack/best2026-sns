@@ -1,0 +1,579 @@
+{
+  "entries": [
+    {
+      "id": "HQ62-G04",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-G05",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-G07",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-G08",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-P01",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-R02",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-P03",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-R03",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-P04",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-R04",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR01",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AP03",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR02",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR04",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR05",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AP08",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR08",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AP11",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR09",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AP12",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AP13",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AP15",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR13",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR14",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AP19",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR16",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AP21",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR18",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AP26",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AP27",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR23",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR24",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR25",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR27",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB03",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR28",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB04",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR29",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AR30",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB32",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB09",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB33",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB34",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB11",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB35",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB14",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB36",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB15",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB38",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB39",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB17",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB40",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB19",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB41",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB20",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB22",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB23",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB46",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB24",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB47",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB25",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB48",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB26",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB50",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB51",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB28",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB52",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB53",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB30",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB54",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AS03",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AS04",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB57",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB60",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AS08",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TB61",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AS10",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AS12",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AS13",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AS16",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AS17",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-T02",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-T03",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ62-T04",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AT22",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AT03",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AT04",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AT05",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AT06",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AT07",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AT11",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AT14",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AT17",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AT19",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-AT20",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TR01",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TR03",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TR04",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TR06",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TR12",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TR17",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TR18",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-TR22",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T03",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T05",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T14",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T17",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T18",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T21",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T35",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T38",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T41",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T44",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T45",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    },
+    {
+      "id": "HQ63-T46",
+      "decision": "eligible_after_permission",
+      "origin": "original synthetic"
+    }
+  ]
+}
