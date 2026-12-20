@@ -6,10 +6,22 @@ import {localSupabaseAuth} from "../../lib/server/supabase-local.mjs";
 import {makeLocalServer} from "./local.mjs";
 import {hq43Provider} from "../../lib/server/hq43-provider.mjs";
 import {configuredAdaptionModel} from "../../lib/server/adaption.mjs";
+import {adaptPostgresClient} from "../../lib/server/postgres-client.mjs";
 
-export async function openPersistentLocal(directory,{supabase,relational=false,adminMember,generate,generationMode,knowledgeStub,submissionAdaption,seed,multipleExamples}={}){
- await mkdir(directory,{recursive:true});
- const db=new PGlite(fileURLToPath(directory));
+export async function openPersistentLocal(directory,{supabase,relational=false,adminMember,generate,generationMode,knowledgeStub,submissionAdaption,seed,multipleExamples,postgresUrl}={}){
+ let db;
+ if(postgresUrl){
+  if(!relational) throw new Error("PostgreSQL requires relational storage");
+  const url=new URL(postgresUrl);
+  if(!["postgres:","postgresql:"].includes(url.protocol)||url.hostname!=="127.0.0.1") throw new Error("PostgreSQL requires an isolated loopback database");
+  const {Client}=await import("pg");
+  const client=new Client({connectionString:postgresUrl});
+  await client.connect();
+  db=adaptPostgresClient(client);
+ }else{
+  await mkdir(directory,{recursive:true});
+  db=new PGlite(fileURLToPath(directory));
+ }
  try {
   const api=await persistentHandler(db,supabase?store=>localSupabaseAuth(store,supabase):undefined,
    {relational,adminMember,generate,generationMode,knowledgeStub,submissionAdaption,multipleExamples});

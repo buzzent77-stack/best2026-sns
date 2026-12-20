@@ -38,5 +38,30 @@ npm run dev:next -- 20487
 - `hq64/outputs.json`、`hq64/index.json`、`hq64/select-example.mjs`
 - `hq65/integration-review-delta.json`、`hq67/short-reference-decisions.json`、`hq68/verified-originals.json`
 - `hq98/owner-examples.json` と `hq98/owner-mechanisms.json` は作業環境向けの参照データです。提出候補では空の配列とオブジェクトを同梱し、承認済みの共通作例を参照します。
-- この配布版は公開許可済み作例115件を同梱します。内部評価セットと未採用・内部査読データは空の互換ファイルに置き換えています。固定評価データを必要とする教育用の承認・エクスポートは停止しています。
+- `hq44-evaluation.json`、`hq48-holdout.json` は教育用の除外照合に必要です。生成作例としては使いません。
 
+## 初回統合用の旧入口
+
+AI企業直下から以下を実行して http://127.0.0.1:20266/ を開く。Node.js 24、追加のパッケージは不要。
+
+```powershell
+node BEST2026-SNS/app/api/local.mjs
+node BEST2026-SNS/lib/server/verify.mjs
+node BEST2026-SNS/lib/server/browser.mjs
+node BEST2026-SNS/tests/sns02-db.mjs
+```
+
+検証コマンドは別々に実行できる。SNS-02の隔離DB試験の依存と手順は `tests/SNS-02-HANDOFF.md`。ブラウザ試験はEdgeヘッドレスを使用し、プロフィールは案件内の一時フォルダに作成して終了時に削除。操作証跡は `evidence/sns01/` に保存する。投稿・生成・いいねはプロセス内の合成データで、再起動すると消える。
+
+## 担当間の接続
+
+- UIは BIZ-PRODUCT が担当する `public/sns03/` を同一オリジンで配信。生成は `POST /api/generate`、投稿は `POST /api/posts`、片側いいねは `PUT /api/posts/:id/like`。生成成功の `mode` は `mock`。投稿・カードにも模擬であることを画面で表示する。
+- 共通型は `lib/contracts.d.ts`。API配線は `app/api/handler.mjs`、業務処理と固定応答は `lib/server/`。匿名IDはサーバーで発行し、Cookieで検証。読み取り時は発行しない。公開レスポンスには匿名IDを含めない。利用者状態のあるレスポンスは共有キャッシュ不可。
+- 投稿前に `PATCH /api/me` で表示名を設定。派生は `parentId` を渡し、`generationId` を省けば同題・同一AI回答を使い、生成呼出ゼロ。別案生成は親IDを渡して一回まで。投票は希望する最終状態を一つ送る。
+- この旧入口は同じHTTP境界のメモリストアです。提出候補は上記のNext.jsと隔離永続DBを使用します。
+
+## 確認結果
+
+二つの独立したHTTPセッションで、生成と公開の再送、片側いいねの移動と解除、並行更新後も一票、同題派生、第三者削除拒否、親の削除後の派生保持、模擬504を確認。Edge 360pxで新規お題から公開、別セッションで左右にいいね、右欄が空の派生、独立URLと共有欄まで確認した。SNS-02の隔離DDL試験も再実行して成功。
+
+残件は本番想定の接続、管理機能、実推論の許可後の疎通、実機と第三者の試遊。今回の起動と試験は外部サービスへ接続しない。提出や公開操作は別工程。

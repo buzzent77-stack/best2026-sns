@@ -1,7 +1,7 @@
 import {createStore} from "../../lib/server/store.mjs";
 import {ApiError,fail,uuid} from "../../lib/server/validation.mjs";
 import {handleModeration} from "./moderation.mjs";
-import {randomUUID} from "node:crypto";
+import {randomUUID,createHmac,timingSafeEqual} from "node:crypto";
 
 const cookieName="best26-local";
 const flowCookie="best26-auth-flow";
@@ -27,22 +27,37 @@ async function body(req){
  } catch {fail(400,"invalid_json","入力を読めませんでした。");}
 }
 
-export function createHandler(store=createStore(),auth={
- member:token=>store.member(token),issue:()=>{const member=store.issue();return {member,token:member.id};},
-}, {moderation=store.moderation,knowledge,shortReference}={}){
+const publicHost=process.env.BEST26_PUBLIC_HOST==="best2026.buzzent.net"?"best2026.buzzent.net":null;
+function guestAuth(store){
+ const secret=process.env.BEST26_GUEST_SESSION_SECRET;
+ if(publicHost&&!secret)throw new Error("Guest session secret required");
+ const sign=id=>createHmac("sha256",secret).update(id).digest("hex");
+ return {
+  member(token){
+   if(!publicHost)return store.member(token);
+   const [id,signature,...rest]=token.split(".");
+   if(rest.length||!signature||!/^[a-f0-9]{64}$/.test(signature))return null;
+   if(!timingSafeEqual(Buffer.from(signature,"hex"),Buffer.from(sign(id),"hex")))return null;
+   return store.member(id);
+  },
+  issue(){const member=store.issue();return {member,token:publicHost?member.id+"."+sign(member.id):member.id};}
+ };
+}
+export function createHandler(store=createStore(),auth=guestAuth(store), {moderation=store.moderation,knowledge,shortReference}={}){
  return async function handle(req,res){
   const url=new URL(req.url??"/","http://localhost");
   const {pathname,searchParams}=url;
   if(!pathname.startsWith("/api/") && !(moderation && pathname==="/admin")) return false;
   try {
    const host=req.headers.host??"";
-   if(!/^(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(host)) fail(403,"host","ローカル専用です。");
+   if(publicHost?host!==publicHost:!/^(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(host)) fail(403,"host","ローカル専用です。");
+   const origin=(publicHost?"https":"http")+"://"+host;
    const method=req.method;
    const isPreview=!!auth.account?.previewLink;
    const sessionCookie=isPreview?"best26-account-preview":cookieName;
    const stateCookie=isPreview?"best26-account-preview-flow":flowCookie;
    const write=method!=="GET";
-   if(write && (req.headers.origin!==`http://${host}` || req.headers["sec-fetch-site"]==="cross-site")){
+   if(write && (req.headers.origin!==origin || req.headers["sec-fetch-site"]==="cross-site")){
     fail(403,"origin","同一オリジンから操作してください。");
    }
    const token=req.headers.cookie?.split(";").map(part=>part.trim()).find(part=>part.startsWith(sessionCookie+"="))?.slice(sessionCookie.length+1);
@@ -113,14 +128,14 @@ export function createHandler(store=createStore(),auth={
    }
    if(moderation && await handleModeration({req,res,url,member,moderation,json,empty,body})) return true;
    if(write && token && !member){
-    res.setHeader("Set-Cookie",sessionCookie+"=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0");
+    res.setHeader("Set-Cookie",sessionCookie+"=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0"+(publicHost?"; Secure":""));
     fail(401,"expired_session","セッションが失効しました。");
    }
    const requireMember=async()=>{
     if(!member){
      const session=await auth.issue();
      member=session.member;
-     res.setHeader("Set-Cookie",`${sessionCookie}=${session.token}; Path=/; HttpOnly; SameSite=Strict`);
+     res.setHeader("Set-Cookie",`${sessionCookie}=${session.token}; Path=/; HttpOnly; SameSite=Strict${publicHost?"; Secure":""}`);
     }
     return member;
    };

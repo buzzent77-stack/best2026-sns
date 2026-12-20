@@ -16,9 +16,15 @@ const {default:next}=await import("next");
 const dir=fileURLToPath(new URL("../../",import.meta.url));
 process.chdir(dir);
 const port=Number(process.argv[2]??20268);
-const hostname="127.0.0.1";
+const publicMode=process.env.BEST26_PUBLIC_HOST==="best2026.buzzent.net";
+if(publicMode && (!process.env.BEST26_LOCAL_POSTGRES_URL || !process.env.ADAPTION_API_KEY ||
+ !process.env.BEST26_GUEST_SESSION_SECRET || process.env.BEST26_GUEST_SESSION_SECRET.length<32 ||
+ process.env.BEST26_SUBMISSION!== "1" || process.env.BEST26_SUBMISSION_LIVE!== "1" ||
+ process.env.BEST26_NEXT_PRODUCTION!== "1" || process.env.BEST26_HQ93_AUTH==="1" ||
+ process.env.BEST26_LOCAL_SUPABASE_URL)) throw new Error("Public release configuration incomplete");
+const hostname=publicMode?"0.0.0.0":"127.0.0.1";
 const hq43=process.env.BEST26_HQ43==="1";
-const web=next({dev:true,dir,hostname,port});
+const web=next({dev:process.env.BEST26_NEXT_PRODUCTION!=="1",dir,hostname,port});
 await web.prepare();
 const request=web.getRequestHandler();
 const supabase=process.env.BEST26_LOCAL_SUPABASE_URL?{
@@ -55,6 +61,7 @@ if(auditName && !/^hq\d+$/u.test(auditName))throw new Error("Invalid submission 
 const retainedFormalDb=process.env.BEST26_RETAINED_FORMAL_DB;
 if(retainedFormalDb&&(!formalAuth||!/^hq93-formal-\d+$/u.test(retainedFormalDb)))throw new Error("Invalid retained formal test database");
 const retainedCombinedDb=process.env.BEST26_RETAINED_COMBINED_DB;
+if(retainedCombinedDb&&process.env.BEST26_LOCAL_POSTGRES_URL)throw new Error("Retained PGlite database cannot be replaced by PostgreSQL");
 if(retainedCombinedDb&&(!combined||combinedSmoke||!/^hq96-combined-\d+$/u.test(retainedCombinedDb))){
  throw new Error("Invalid retained combined database");
 }
@@ -85,7 +92,7 @@ if(retainedCombinedDb){
 }
 const runtime=editorial?{api:createHandler(await createEditorialPreview()),close:async()=>{}}:
  await openPersistentLocal(directory,
-  {supabase:formalAuth?{...supabase,cloudTest:true,formal:true,...(combinedSmoke?{fetcher:blockExternal}:{})}:supabase,relational,adminMember,generate,knowledgeStub,submissionAdaption,multipleExamples,generationMode:hq43||submissionLive?"remote":"mock",
+  {postgresUrl:process.env.BEST26_LOCAL_POSTGRES_URL,supabase:formalAuth?{...supabase,cloudTest:true,formal:true,...(combinedSmoke?{fetcher:blockExternal}:{})}:supabase,relational,adminMember,generate,knowledgeStub,submissionAdaption,multipleExamples,generationMode:hq43||submissionLive?"remote":"mock",
    seed:!retainedCombinedDb&&(submission||formalAuth)?db=>seedSubmission(db,{copyApprovals:submission}):undefined});
 const server=createServer(async(req,res)=>{
  if(await runtime.api(req,res)) return;
