@@ -104,7 +104,7 @@ function card(post,{preview=false}={}){
         try{({mySide:side,likes}=await api("/posts/"+post.id+"/like","PUT",{side:side===key?null:key}));}
         catch(error){try{const {post:fresh}=await api("/posts/"+post.id); side=fresh.mySide;likes=fresh.likes;}catch{}throw error;}
         finally{pending=false;refresh();}
-      },{class:"like","aria-label":name+"の回答にいいね"});
+      },{class:"like","aria-label":key==="ai"?"AIの回答にいいね":name+"の回答にいいね"});
       buttons.set(key,b);column.append(b);
     }
     answers.append(column);
