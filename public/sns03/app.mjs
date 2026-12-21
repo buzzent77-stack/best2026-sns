@@ -15,8 +15,7 @@ const action=(text,fn,attrs={})=>{
 const uuid=()=>crypto.randomUUID();
 const topicBody=text=>text.replace(/(?:ランキング)+$/u,"");
 const title=text=>topicBody(text)+"ランキング";
-const aiLabel=mode=>mode==="editorial"?"AI欄の編集作例":
-  ["live","adaption","real","remote"].includes(mode)?"AI（Adaption実生成）":"AI（模擬）";
+const aiLabel=()=>"AIの回答";
 function topicHeading(text,href){
   const heading=href?link("",href):n("span");
   const body=topicBody(text);
@@ -82,7 +81,9 @@ function card(post,{preview=false}={}){
   const box=n("article");
   const head=n("h2");
   head.append(topicHeading(post.topic.title,preview?undefined:"/t/"+post.topic.id));
-  const sourceLabel=aiLabel(post.aiMode ?? post.generationMode ?? post.mode)+(post.aiPath==="inherited"?"・継承":"");
+  const sourceLabel=aiLabel();
+  const sourceMode=post.aiMode ?? post.generationMode ?? post.mode;
+  const sourceNote=post.author.isSeed?"公式作例":sourceMode==="editorial"?"公式作例から継承":sourceMode==="mock"?"模擬回答":"";
   const answers=n("div",undefined,{class:"answers"});
   let side=post.mySide, likes={...post.likes}, pending=false;
   const buttons=new Map();
@@ -94,7 +95,7 @@ function card(post,{preview=false}={}){
       b.disabled=pending;
     }
   };
-  for(const [key,name,answer] of [["ai",sourceLabel,post.aiAnswer],["human",preview?post.author.nickname:"人の回答",post.humanAnswer]]){
+  for(const [key,name,answer] of [["ai",sourceLabel,post.aiAnswer],["human",post.author.nickname||"ゲスト",post.humanAnswer]]){
     const column=n("div",undefined,{class:"side"});
     column.append(n("strong",name),n("p",answer,{class:"answer"}));
     if(!preview){
@@ -109,7 +110,9 @@ function card(post,{preview=false}={}){
     answers.append(column);
   }
   refresh();
-  box.append(head,n("p","第2026位",{class:"rank"}),answers);
+  box.append(head);
+  if(sourceNote)box.append(n("p",sourceNote,{class:"editorial-note"}));
+  box.append(n("p","第2026位",{class:"rank"}),answers);
   if(preview)return box;
   const actions=n("div",undefined,{class:"actions card-actions"});
   const derive=link("同じお題で投稿","/new?from="+post.id);
@@ -120,7 +123,7 @@ function card(post,{preview=false}={}){
   if(!isDetail)actions.append(link("詳細","/p/"+post.id));
   const share=action("共有",()=>{
     const url=new URL("/p/"+post.id,location.origin).href;
-    const text=["ベスト2026位",title(post.topic.title),"第2026位",sourceLabel+": "+post.aiAnswer,post.author.nickname+": "+post.humanAnswer,url].join("\n");
+    const text=["ベスト2026位",title(post.topic.title),"第2026位",...(sourceNote?[sourceNote]:[]),sourceLabel+": "+post.aiAnswer,post.author.nickname+": "+post.humanAnswer,url].join("\n");
     const panel=n("fieldset",undefined,{class:"share-panel"});panel.append(n("legend","共有"));
     const field=n("input",undefined,{value:url,readonly:"","aria-label":"投稿URL"});
     const shareActions=n("div",undefined,{class:"share-actions"});
@@ -208,9 +211,9 @@ async function composer(target,parentId){
   const update=()=>{
     if(parent){
       inheritedAnswer.textContent=draft.answer;
-      inheritedLabel.textContent=aiLabel(draft.mode)+(draft.generationId?"":"・継承");
+      inheritedLabel.textContent=aiLabel();
     }
-    preview.replaceChildren(card({topic:{title:draft.topic||"お題"},author:{nickname:nickname.value||"あなた"},aiMode:draft.mode,
+    preview.replaceChildren(card({topic:{title:draft.topic||"お題"},author:{nickname:nickname.value||"あなた"},aiMode:draft.answer?draft.mode:undefined,
      aiPath:parent && !draft.generationId?"inherited":"new",aiAnswer:draft.answer||"AIの回答がここに入ります",humanAnswer:draft.human||"あなたの回答がここに入ります"},{preview:true}));
     generate.disabled=generationBusy||draft.remaining===0;
     generate.textContent=generationBusy?"AIが回答を考えています…":parent?"別のAI回答にする":"AI回答を作る";
