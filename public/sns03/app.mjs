@@ -123,15 +123,15 @@ function card(post,{preview=false}={}){
   if(!isDetail)actions.append(link("詳細","/p/"+post.id));
   const share=action("共有",()=>{
     const url=new URL("/p/"+post.id,location.origin).href;
-    const text=["ベスト2026位",title(post.topic.title),"第2026位",...(sourceNote?[sourceNote]:[]),sourceLabel+": "+post.aiAnswer,post.author.nickname+": "+post.humanAnswer,url].join("\n");
+    const text=["あなたが選ぶベスト2026位","くだらない発想が、AIを育てる。",title(post.topic.title),"第2026位",...(sourceNote?[sourceNote]:[]),sourceLabel+": "+post.aiAnswer,post.author.nickname+": "+post.humanAnswer,url].join("\n");
     const panel=n("fieldset",undefined,{class:"share-panel"});panel.append(n("legend","共有"));
     const field=n("input",undefined,{value:url,readonly:"","aria-label":"投稿URL"});
     const shareActions=n("div",undefined,{class:"share-actions"});
     const shareBrand=n("div",undefined,{class:"share-brand"});
-    shareBrand.append(n("img",undefined,{src:"/sns03/brand.png",alt:"",width:"26",height:"26"}),n("strong","ベスト2026位"),n("span",title(post.topic.title)));
+    shareBrand.append(n("img",undefined,{src:"/sns03/brand.png",alt:"",width:"26",height:"26"}),n("strong","あなたが選ぶベスト2026位"),n("span",title(post.topic.title)));
     panel.append(shareBrand,field,shareActions);
     shareActions.append(action("URLをコピー",async()=>{await navigator.clipboard.writeText(url);notice.textContent="投稿URLをコピーしました。";}));
-    if(navigator.share)shareActions.append(action("端末の共有を開く",async()=>{try{await navigator.share({title:title(post.topic.title),text});}catch(e){if(e.name!=="AbortError")throw e;}}));
+    if(navigator.share)shareActions.append(action("端末の共有を開く",async()=>{try{await navigator.share({title:"あなたが選ぶベスト2026位｜"+title(post.topic.title),text});}catch(e){if(e.name!=="AbortError")throw e;}}));
     shareActions.append(action("閉じる",()=>{panel.remove();share.hidden=false;share.focus();}));
     share.hidden=true;actions.after(panel);field.focus({preventScroll:true});field.select();panel.scrollIntoView({block:"center"});
   });
@@ -423,10 +423,16 @@ async function render(restore=false){
       const heading=n("div",undefined,{class:"feed-heading"});
       const create=link("新規投稿","/new");create.className="action primary";
       heading.append(n("h1","タイムライン"),create);
-      const editorialNote=n("p","編集部が採用した人の回答は、次のAI回答の参考にします。いいねは、気に入った回答に反応を伝えるためのものです。",{class:"editorial-note"});
-      const explanation=n("details",undefined,{class:"feed-explanation"});
-      explanation.append(n("summary","回答が次の作例になる仕組み"),editorialNote);
-      target.append(heading,tabs,explanation);await list("/posts?sort="+sort,target);
+      const tagline=n("p","くだらない発想が、AIを育てる。",{class:"feed-explanation"});
+      target.append(heading,tabs,tagline);
+      const path="/posts?sort="+sort;
+      const initial=await api(path);
+      if(path==="/posts?sort=new"&&initial.nextCursor){
+        const followingPage=await api(path+"&cursor="+encodeURIComponent(initial.nextCursor));
+        initial.items.push(...followingPage.items);
+        initial.nextCursor=followingPage.nextCursor;
+      }
+      if(token===version)await list(path,target,initial);
     }
     if(token===version)scrollTo(0,restore?(scrollPositions.get(currentUrl)??0):0);
   }catch(error){if(token===version)target.replaceChildren(n("h1","表示できませんでした"),n("p",error.message),link("ホーム","/"));}
